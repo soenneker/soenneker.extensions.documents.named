@@ -25,7 +25,7 @@ public static class NamedDocumentsExtension
         ArgumentNullException.ThrowIfNull(value);
 
         // Cache to locals to avoid multiple interface dispatches / property reads.
-        string id = value.Id;
+        string id = value.Id ?? throw new System.ArgumentException("Document ID is required", nameof(value));
         string name = value.Name;
 
         return new IdNamePair { Id = id, Name = name };
